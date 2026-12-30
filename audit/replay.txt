@@ -1,0 +1,19 @@
+live nodes 1742145649 classes Counter({(47, 12): 162, (47, 11): 20, (48, 12): 20, (48, 11): 4, (47, 10): 4, (49, 12): 4})
+cost, payout [((10, 13), 2), ((10, 14), 2), ((11, 13), 8), ((11, 14), 6), ((11, 15), 6), ((12, 13), 84), ((12, 14), 33), ((12, 15), 24), ((12, 16), 21)] unit reduction witnesses [((9, 7), 19596779117604), ((9, 11), 40083026729530), ((15, 5), 39189263267912), ((16, 5), 9959428788962)]
+old support, products, peak/D 759 2616 85799999999/85800000000
+tail support, products, peak 3166 9028 10000000
+frozen 25 47 36991 64
+invalid extension [(25, 10073913)]
+plan rows, triples, products by row, tight, peak 350 4039 21766 1809 10000000
+prefix improvements [701, 711, 1051, 1351, 1376, 1377, 1378, 1576]
+C 0.0023077386096098835130506448935413
+margin 0.0000035911441720954946174651700390
+Prior 1/609 equal
+Overlap 79-138 equal
+All overlaps F equal
+Truncated tail alone equal
+Truncated tail and F equal
+With local plans equal
+With ceiling before joins equal
+Final equal
+PASS

@@ -1,0 +1,354 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=23pt,headsep=10mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scale=.94]{sourcesanspro}
+\usepackage[scaled=.91]{inconsolata}
+\usepackage{microtype,booktabs,tabularx,fancyhdr,titlesec,tikz,xurl}
+\definecolor{blue}{HTML}{15334A}
+\definecolor{teal}{HTML}{006862}
+\definecolor{muted}{HTML}{485E6B}
+\definecolor{line}{HTML}{A9BFBE}
+\definecolor{warm}{HTML}{93401F}
+\usepackage[colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal,pdfauthor={Daniel Helguera (project lead)},pdftitle={An Improved Lower Bound for Monochromatic Four-Term Arithmetic Progressions in Two-Coloured Intervals}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{blue}\bfseries ERD\H OS PROBLEM 1186\quad\textcolor{muted}{/}\quad FOUR TERMS}
+\fancyhead[R]{\small\sffamily\color{teal}VERSION\quad 1.0.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}D. Helguera\quad / \quad 30 December 2026\quad / \quad Computation \texttt{596b439}}
+\fancyfoot[R]{\sffamily\color{blue}\bfseries\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .45pt\hfill}}
+\titleformat{\section}{\color{blue}\sffamily\bfseries\LARGE}{\textcolor{teal}{\thesection}}{.55em}{}
+\titleformat{\subsection}{\color{teal}\sffamily\bfseries\large}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{10pt}
+\titlespacing*{\subsection}{0pt}{10pt}{3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\renewcommand{\arraystretch}{1.13}
+\linespread{1.055}
+\raggedbottom
+\newcommand{\lead}[1]{\textbf{\textcolor{blue}{#1.}}}
+\newcommand{\capline}[1]{{\par\footnotesize\sffamily\color{muted}#1\par}}
+\newcommand{\br}[1]{\left(#1\right)_+}
+\newcommand{\Cstar}{C_{\ast}}
+\newcommand{\J}{\mathcal J}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\tline}{\par{\color{line}\hrule height .5pt}\vspace{3pt}}
+\newcommand{\npage}[1]{\clearpage\section{#1}}
+\begin{document}
+{\sffamily\bfseries\fontsize{22}{26}\selectfont\color{blue}
+An Improved Lower Bound for\\
+Monochromatic Four-Term Arithmetic\\
+Progressions in Two-Coloured Intervals\par}
+\vspace{5pt}
+{\large Daniel Helguera}\enspace{\color{muted}\sffamily Project lead, independent researcher}\par
+{\sffamily\small\color{teal}Computer-assisted proof proposal \enspace / \enspace AI contributions detailed in Section 9}
+\vspace{6pt}
+\tline
+\lead{Abstract} Consider a two-colouring of an interval of $n$ integers. A progression can lie in many arithmetic windows, and near an endpoint some of these windows extend beyond the interval. We retain the part of each window that fits, then bound the total charge to any one progression. Grouping common differences by their rough part makes it possible to choose a different packing for each residue-chain length. With the finite checks specified below, the method gives a lower bound of $0.0023077386096098835\ldots$ for the minimum count divided by $n^2$ in the limit inferior. The argument concerns the four-term case of Erd\H os Problem 1186~\cite{problem}.
+\section{Introduction and main result}
+A \emph{hit} is a pair $(a,d)$ of integers with $a\ge 0$, $d>0$, $a+3d<n$ and
+$c(a)=c(a+d)=c(a+2d)=c(a+3d)$, where $c:\{0,\ldots,n-1\}\to\{0,1\}$.
+Write $M_n(c)$ for the number of hits and $f_4(n)=\min_c M_n(c)$. Each progression is counted once. Constant colourings are allowed.
+
+\lead{Proposed theorem} Assume the two word inequalities in Section~3 and the finite certificate checks in Sections~5--7. There is an absolute constant $A$ such that $M_n(c)\ge \Cstar n^2-An$ for every $n\ge1$ and every colouring $c$. In particular,
+\[
+\boxed{\displaystyle
+\delta_4:=\liminf_{n\to\infty}\frac{f_4(n)}{n^2}
+\ \ge\ \Cstar\ >\ \frac{23077386096}{10^{13}}\ >\ \frac{1}{434}.}
+\]
+Section~7 specifies $\Cstar$ by finite rational sums. The companion files support the finite checks. The full inequality awaits human review and a complete formal proof.
+
+\lead{Comparison} Sonny's multiplicative smooth-step packing~\cite{sonny} gives $0.0010722770781950\ldots$ in the same convention. The residue-chain bound~\cite{earlier} was $0.0016434$ to seven places. We improve its exact coefficient by about $40.42\%$. This comparison makes no claim of historical priority. Cyclic counts such as those studied by Lu and Peng~\cite{lu} allow wraparound. Here every point must lie in the interval, which contains $\sum_{d\ge1}(n-3d)_+=n^2/6+O(n)$ possible progressions. This paper leaves the optimal coefficient, existence of a limit and the dependence on progression length unresolved.
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Construction & Coefficient per $n^2$, rounded\\
+\midrule
+Sonny, version 1.0.1~\cite{sonny} & $0.001072277078195$\\
+Earlier residue-chain estimate~\cite{earlier} & $0.001643399752671$\\
+Clipped windows and mixed plans, before rounding & $0.002302696920218$\\
+\textbf{With integrality and prefix bounds} & $\boldsymbol{0.002307738609610}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\npage{Partition by common difference}
+Put $P=2\cdot3\cdot5\cdot7\cdot11\cdot13=30030$ and $\rho=\varphi(P)/P=5760/30030$.
+Call a positive integer \emph{smooth} if all its prime factors divide $P$, and \emph{rough} if it is coprime to $P$. The number 1 has both properties.
+
+\subsection{One chain for each hit}
+Strip every factor supported on $P$ from the common difference to obtain the unique factorisation $d=qv$ with $q$ rough and $v$ smooth. For each rough $q$ and $0\le b<q$, form the chain
+\[
+ b,\ b+q,\ b+2q,\ \ldots <n.
+\]
+Use the index $j$ as the coordinate of $b+qj$. Assign $(a,d)$ to the chain with $b=a\bmod q$. Its step in chain coordinates is $v$. Conversely, any smooth-step hit on this chain has global difference $qv$, so the rule assigns it to this same chain. Thus summing the smooth-step counts over all chains counts every hit exactly once.
+
+For example, $0,17,34,51$ lies in both the unit chain and the chain of multiples of 17. Only the latter counts it, because 17 is rough and its index step there is 1. In what follows $H(m,c)$ denotes the number of smooth-step hits on a chain of length $m$ with its induced colouring $c$.
+
+\subsection{The mass of a chain length}
+For $h\ge1$ put $R_h(m)=(m-h)_+$, where $x_+=\max(x,0)$. At fixed $q$ the sum of $R_h$ over the $q$ residue lengths is $(n-hq)_+$, since removing the first $h$ points in each chain leaves precisely the integers from $hq$ to $n-1$, if any. Inclusion-exclusion gives
+\begin{align}
+ S_h(n)&=\sum_{\substack{q\ge1\\(q,P)=1}}(n-hq)_+
+ =\sum_{e\mid P}\mu(e)\biggl(nj_e-\frac{he\,j_e(j_e+1)}2\biggr)
+ =\frac{\rho}{2h}n^2+O_P(n),\label{ramp}\\[-2pt]
+ &\hspace{35mm} j_e=\left\lfloor n/(he)\right\rfloor .\notag
+\end{align}
+Indeed, for each divisor $e$ the decreasing triangle of base $n/(he)$ and height $n$ differs from its right-hand sum by at most $n$. The factor $\sum_{e\mid P}\mu(e)/e$ is $\rho$.
+
+The indicator of length exactly $m\ge2$ is the second difference $R_{m-1}-2R_m+R_{m+1}$ evaluated at the chain length. Consequently the number of such chains is
+\begin{equation}
+ S_{m-1}(n)-2S_m(n)+S_{m+1}(n)=\frac{\rho n^2}{m^3-m}+O_P(n).\label{mass}
+\end{equation}
+\lead{Consequence} A gain of just one hit on every chain of a fixed length $m$ increases the coefficient by $\rho/(m^3-m)$. The proof will sum a finite collection of functions $R_h$ and then correct finitely many lengths using \eqref{mass}. Empty and singleton chains contribute zero.
+
+\subsection{An example of the boundary effect}
+Take $n=731=43\cdot17$ and $q=17$. Each of the 17 residues contains 43 points. Each such chain has exactly one full window of 43 consecutive indices. Its internal steps are at most 14, so all of its hits belong to this chain. The finite estimate in Section~3 gives at least nine hits per residue, or 153 in all. A uniform weight of $1/40$ per such window, chosen to allow for all 40 possible offsets of a step-one hit on a long chain, would credit only $153/40$ here. The difference comes from using the actual chain length.
+
+\npage{Finite words and overlapping blocks}
+A word of length $\ell$ is a binary colouring of $\{0,\ldots,\ell-1\}$. In words of length at most 50, every possible step is at most 16 and therefore smooth. Define
+\[
+ \J=\{35,\ldots,43\}\cup\{47,\ldots,50\},\qquad
+ g(\ell)=\begin{cases}\ell-34&35\le\ell\le43,\\ \ell-37&47\le\ell\le50.\end{cases}
+\]
+Let $p(t)=\#\{\ell\in\J:\ell\le t\}$. The following two finite assertions supply all the word bounds used here. The first range of the first assertion is also given in~\cite{sonny}.
+
+\lead{W1. Prefix counts} Every word of length $\ell\in\J$ contains at least $g(\ell)$ hits. Applying this once to the longest available prefix gives at least $p(t)$ hits on $t$ points, with the bound zero when $t<35$.
+
+\lead{W2. Four special offsets} Let $S$ be the set of hits $(i,r)$ in a word of length 47, with $i$ starting at zero. Put $\beta(15,5)=\beta(16,5)=2$, $\beta(9,7)=\beta(9,11)=1$ and $\beta=0$ elsewhere. Then
+\begin{equation}
+ |S|+\sum_{(i,r)\in S}\beta(i,r)\ \ge\ 13.\label{bonus}
+\end{equation}
+For $|S|\ge13$ this is automatic. The check for the other words uses one representative per complement pair. The archived enumeration gives the following counts.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Word length & 10 hits & 11 hits & 12 hits & Total with $\le12$ hits\\
+\midrule
+47 & 4 & 20 & 162 & 186\\
+48 & 0 & 4 & 20 & 24\\
+49 & 0 & 0 & 4 & 4\\
+50 & 0 & 0 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+\subsection{A block may share three points with the next}
+For $11\le k\le16$, restrict to $\J_k=\{\ell\in\J:\ell\le3k+3\}$. Set $F_k(t)=0$ if no eligible length fits. Otherwise take
+\begin{equation}
+ F_k(t)=\max_{\ell\in\J_k,\ \ell\le t}\bigl(g(\ell)+F_k(t-\ell+3)\bigr).\label{blocks}
+\end{equation}
+First use $[0,\ell)$ and recurse on $[\ell-3,t)$. A four-point progression cannot lie in the three shared positions. Induction therefore gives the stated score with at most one unit charged per hit, and all charged steps are at most $k$. Write $F=F_{16}$.
+
+\begin{center}
+\begin{tikzpicture}[x=0.15cm,y=0.67cm,font=\sffamily\small]
+\fill[teal!11] (39.5,-.35) rectangle (42.5,1.35);
+\draw[blue,line width=3pt,line cap=round] (0,1)--(42,1);
+\draw[teal,line width=3pt,line cap=round] (40,0)--(82,0);
+\foreach \x in {40,41,42}{\foreach \y in {0,1}{\fill[warm] (\x,\y) circle (1.4pt);}}
+\node[above,blue] at (19,1){43 points, at least 9 hits};
+\node[below,teal] at (63,0){43 points, at least 9 hits};
+\node[left] at (0,1){0};\node[right] at (42,1){42};
+\node[left] at (40,0){40};\node[right] at (82,0){82};
+\end{tikzpicture}
+\capline{Figure 1. On 83 points the two blocks share indices 40, 41 and 42. Together they force 18 distinct hits.}
+\end{center}
+
+\npage{Windows that meet an endpoint}
+Fix a smooth stride $u$. Split the $m$ chain indices into residue classes modulo $u$, each read in increasing order. If $m=tu+b$ with $0\le b<u$, exactly $b$ subchains have length $t+1$ and the others have length $t$. For any score $V$ put
+\[
+ [V]_u(m)=(u-b)V(t)+bV(t+1).
+\]
+In particular $[R_h]_u(m)=(m-hu)_+$. A step $r$ in one subchain represents a step $ur$ on the chain. For fixed $u$, the starting index determines a unique subchain.
+
+\subsection{Scores from truncated intervals}
+On a subchain of length $t$, use a width $L\in\{36,39,42,43,47,50\}$. For every integer $s$ keep the intersection
+\[
+ [s,s+L)\cap[0,t)
+\]
+whenever it has $j\ge35$ points. Count each start separately, even if several starts give the same intersection. Charge one unit for each hit inside it. In a full window of width 47 only, add the bonuses from \eqref{bonus}, measured from $s$. Thus the guaranteed charge $b_L(j)$ is $p(j)$ except that $b_{47}(47)=13$.
+
+Write $a=\min(t,L)$. Set $T_L(t)=0$ if $a<35$. Otherwise the total guaranteed charge is
+\begin{equation}
+ T_L(t)=2\sum_{j=35}^{a-1}b_L(j)+(|t-L|+1)b_L(a).\label{window}
+\end{equation}
+Each shorter eligible length occurs once at each end. The smaller interval fits entirely inside the larger in $|t-L|+1$ positions. Substitution of $p$ yields the following expressions, valid on both sides of $t=L$.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Width $L$ & Score $T_L(t)$\\
+\midrule
+$36,39,42,43$ & $(L-34)R_{34}(t)$\\
+$47$ & $13R_{34}(t)-4R_{43}(t)+4R_{46}(t)$\\
+$50$ & $16R_{34}(t)-7R_{43}(t)+4R_{46}(t)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{How often can a hit be charged?}
+For $t\ge35$ an eligible start lies in $[35-L,t-35]$. A hit of start $y$ and step $r$ can occur only for $s\in[y+3r-L+1,y]$. The number of integers in their intersection is at most the smaller of the two interval sizes. Each particular bonus offset determines at most one start. With $\beta_r=\sum_i\beta(i,r)$, a valid cap per hit is
+\begin{equation}
+ c_r(t,L)=\min(t+L-69,L-3r)+\one_{\{L=47,\ t\ge47\}}\beta_r .\label{cap}
+\end{equation}
+Set the cap to zero when $t<35$ or $3r\ge\min(t,L)$. The cap is nondecreasing in $t$ and constant for $t\ge70$. The longest subchain, of length $\lceil m/u\rceil$, therefore supplies a common upper bound across all residues.
+
+\npage{Combining strides without double counting}
+A column specifies a smooth stride $u$ and a code $k$. It supplies a score $S_{u,k}(m)$ and a cap $c_{u,k,r}$ for a single hit of step $ur$. For a block column, choose a placement attaining \eqref{blocks} in each residue. For a window column, use every eligible start as in Section~4.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Code & Score & Cap at inner step $r\ge1$\\
+\midrule
+$k\in\{11,\ldots,16\}$ & $[F_k]_u(m)$ & $\one_{\{r\le k\}}$\\
+$k=L\in\{36,39,42,43,47,50\}$ & $[T_L]_u(m)$ & $c_r(\lceil m/u\rceil,L)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All possible inner steps are smooth. This ensures that every hit charged by a column belongs to the chain selected in Section~2.
+
+\subsection{Packing lemma}
+Take $D=10^7$. A plan is a finite list of triples $(u,k,a)$ with positive integral $a$, giving weight $a/D$ to that column. Suppose that for every product $v$ reached by a column,
+\begin{equation}
+ \sum_{\substack{(u,k,a)\ \mathrm{in\ the\ plan}\\ u\mid v}} a\,c_{u,k,v/u}\ \le\ D.\label{capacity}
+\end{equation}
+Then $H(m,c)\ge D^{-1}\sum_{(u,k,a)}a S_{u,k}(m)$ for every colouring $c$.
+
+\begin{proof}
+Sum the weighted charges in two orders. Each column supplies at least its stated weighted score. Conversely, fix one hit of chain step $v$. A contributing stride must divide $v$ and its starting residue is unique. Hence this column charges the hit at most $a c_{u,k,v/u}/D$. Summing over the plan gives at most one by \eqref{capacity}. Any hit outside the supported products receives zero. This proves the inequality.
+\end{proof}
+The same proof works with any larger valid caps. In particular, a plan may use the caps at an upper endpoint for every length in a range. When more than one plan applies, take the largest of their scores.
+
+\subsection{Worked example on 77 points}
+The certificate for $m=77$ pairs $(1,47,227272)$ with $(2,12,681818)$. The first column contributes a score of $13(77-34)-12=547$. The second splits the chain into lengths 39 and 38, giving $F_{12}(39)+F_{12}(38)=5+4=9$.
+
+At odd steps the first column costs at most $44\cdot227272=9\,999\,968$ units of capacity. At a shared even step the maximum is $41\cdot227272+681818=9\,999\,970$. A step reached only by the second column costs at most $681818$. Thus
+\[
+ H(77,c)\ge\frac{227272\cdot547+681818\cdot9}{10^7}
+ =13.0454146 .
+\]
+Integrality raises this to 14. The block estimate $F(77)$ alone gives 13.
+
+\npage{The certificates for finite and large lengths}
+\subsection{A plan valid at every length}
+For width 47 the saturated caps from \eqref{cap}, ordered by $r=1,\ldots,15$, are
+\[
+ (\gamma_r)=(44,41,38,35,36,29,27,23,20,17,15,11,8,5,2).
+\]
+Initially all product loads $L_v$ vanish. Visit smooth $u\le10^6$ in increasing order and compute
+\[
+ z_u=\min_{1\le r\le15}\left\lfloor\frac{D-L_{ur}}{\gamma_r}\right\rfloor,\qquad
+ a_u=\begin{cases}
+ \lfloor3z_u/4\rfloor & u=1,\\
+ \lfloor7z_u/10\rfloor & u=2,\\
+ z_u & u>2.
+ \end{cases}
+\]
+Increase each $L_{ur}$ by $a_u\gamma_r$. Since $0\le a_u\le z_u$, every update preserves \eqref{capacity}. The two initial reductions reserve capacity for later strides. The recorded construction has 3,166 positive weights and 9,028 products. It yields the bound
+\begin{equation}
+ Z(m)=D^{-1}\sum_u a_u [T_{47}]_u(m)\ \le\ H(m,c).\label{tail}
+\end{equation}
+
+\subsection{The 350 local plans}
+Each line of \texttt{plans.jsonl} contains an endpoint and a list of triples. The first 339 endpoints increase from 36 to 1,600. Start with previous endpoint 34. Each line applies above the previous endpoint up to and including its own. Use \eqref{capacity} with the longest subchain at that endpoint. The remaining eleven plans compete at \emph{every} length $1\,601$ through $6\,000$ with saturated window caps. Their endpoints identify search targets. Only the supplied positive integers and the capacity inequalities enter the argument.
+
+Also reuse the 1,600 plan for $m>1\,600$ through $6\,000$. Keep the block columns and the window columns with $\lceil1600/u\rceil\ge70$ on all $m$ points. For every other window column compute both its score and its charges on the first 1,600 points. This preserves the original capacity bound, because additional hits outside the prefix receive zero from that column. Let $Y(m)$ be the maximum score among the applicable plans, with $Y=0$ below 35.
+
+\subsection{Why the prefix matters}
+The 1,600 plan contains a width-47 column at stride 25. Its longest subchain grows from 64 to 70 when $m$ grows to 1,750. For step 1 in that subchain, the cap grows from 42 to 44. Extending the entire column could invalidate the plan. A reported stress test on a constant colouring of length 1,750 gives the following loads for the hit of chain start 775 and step 25, in units of $1/D$.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Window treatment & Load & Capacity $D$ minus load\\
+\midrule
+Extend without the prefix restriction & $10\,073\,913$ & $-73\,913$\\
+Keep the prescribed prefix & $9\,999\,931$ & $69$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\capline{Diagnostic from the separate computational audit \texttt{d970e46}. The argument uses the cap inequality for every plan.}
+
+\npage{From the chain scores to the interval bound}
+\subsection{The earlier 47-point estimate}
+The companion verifier includes the earlier packing~\cite{earlier} as a candidate at short lengths. To specify it, let $g_{i,r}$ be the least hit count of a 47-word with a hit at $(i,r)$, capped at 13, with default 13. In each full 47-window charge that hit $1/g_{i,r}$. For a word with $h$ hits, each charge is at least $1/h$ and W1 gives $h\ge10$. Thus the total charge is at least one.
+
+Use the 759 integer weights $A_u$ in \texttt{k12.json}, divided by $D$. For fixed $u,r,i$ a hit at $y$ fixes the start $y-iu$ of its window. The certificate checks, with $A_u=0$ off its smooth support,
+\[
+ \max_v\sum_{\substack{r\mid v\\1\le r\le15}} A_{v/r}
+ \sum_{i=0}^{46-3r}\frac{8580}{g_{i,r}}
+ =85\,799\,999\,999 < 8580D .
+\]
+Here $8580$ is a common multiple of $10,11,12,13$. Since there are $(m-46u)_+$ full windows, the same charging argument gives $H(m,c)\ge B(m)=D^{-1}\sum_u A_u(m-46u)_+$.
+
+\subsection{An integer bound on every short chain}
+For $0\le m\le N=6\,000$ set
+\[
+ K(m)=\max_{0\le j\le m}\left\lceil\max\{B(j),F(j),Z(j),Y(j)\}\right\rceil .
+\]
+The inner maximum is valid for each colouring on $j$ points. Rounding up is valid because the number of hits is integral. Taking the best prefix preserves its smooth steps. This gives $K(m)\le H(m,c)$. The running maximum suffices for the reported coefficient. For $m>N$ use $Z(m)$ alone.
+
+\subsection{Proof of the proposed theorem}
+By \eqref{window}, $[T_{47}]_u(m)=13R_{34u}(m)-4R_{43u}(m)+4R_{46u}(m)$. Sum $Z$ over all chains using \eqref{ramp}. For each length $35\le m\le N$ replace $Z(m)$ by $K(m)$ using \eqref{mass}. The coefficient of $n^2$ is exactly
+\begin{equation}
+\boxed{\displaystyle
+\Cstar=\frac{\rho}{2D}\left(\frac{13}{34}-\frac4{43}+\frac4{46}\right)
+\sum_u\frac{a_u}{u}
++\rho\sum_{m=35}^{N}\frac{K(m)-Z(m)}{m^3-m}.}\label{coefficient}
+\end{equation}
+All supports, weights and cutoffs are fixed independently of $n$ and $c$. The finitely many errors in \eqref{ramp} and \eqref{mass} therefore sum to $O(n)$ uniformly in $c$. Minimising and taking the limit inferior proves $\delta_4\ge\Cstar$. The recorded rational evaluation gives
+\[
+ \frac{23077386096}{10^{13}}<\Cstar
+ =0.00230773860960988351305\ldots<\frac1{433}.
+\]
+The left endpoint exceeds $1/434$. The right inequality bounds the computed coefficient only. \hfill$\square$
+
+\npage{Reproduction and scope of verification}
+\subsection{Coverage of the finite word checks}
+Encode a word by adjacent changes $z_i=c_i\mathbin{\oplus}c_{i+1}$. Fixing the first colour removes exactly the complement symmetry. A hit is equivalent to even parity on each of the three consecutive blocks of changes between its four positions. The enumerator branches on both values of each change and evaluates every progression as soon as its last required variable is assigned. Completed hits persist. Pruning above 12 cannot remove a word relevant to W1 or W2.
+
+The variable order may permute adjacent changes. At each requested length $\ell$ the program checks that the assigned variables are exactly the first $\ell-1$ changes. It records that prefix before extending it. Thus the absence of counts below $g(\ell)$ checks W1, including the case $g(50)=13$. Reconstructing the 186 low-cost words at length 47 and testing \eqref{bonus} checks W2. A saved list alone cannot certify exhaustive coverage.
+
+\subsection{Checking the companion files}
+From the extracted companion package, the first command checks the supplied data. The second regenerates the finite search output, compares it byte for byte and checks the arithmetic. See \texttt{README.md} for dependencies.
+\begin{quote}\ttfamily\small
+python3 -B overlapping\_blocks/verify.py\\
+sh replay.sh
+\end{quote}
+The verifier reconstructs block scores by minimum required length and counts allowed window starts directly. It evaluates the coefficient from second differences: the profile $V$ vanishes at 0 and 1 and is a sum of $R_h$ with coefficients $V(h+1)-2V(h)+V(h-1)$. Applying \eqref{ramp} recovers \eqref{coefficient}. The reduced fraction in \texttt{results.json}, under \texttt{coefficients.Final.exact}, has 1,726 numerator and 1,729 denominator digits.
+
+\subsection{A second implementation}
+The direct search in \texttt{audit/enumerate.cpp} fixes the first bit to zero. On appending index $n$, scan $1\le d\le\lfloor n/3\rfloor$. The three old bits at $n-d,n-2d,n-3d$ determine whether either child completes a hit. These are precisely the new hits, each counted once by its last point and step. Both children are considered. A child of cost at most 12 is recorded before descent, even if neither of its children survives. Induction therefore gives all such prefixes up to complementation. The recorded search has $1\,742\,145\,649$ live nodes, including the root.
+
+The two encodings yield identical low-cost words at lengths 47 through 50 after complement normalisation. The archived reports are evidence of executions. A reader checking only the transcripts relies on those executions for coverage. The separate Python audit recomputes the window receipts, the product constraints and the rational area of the profile. It also checks the failure in Section~6.
+
+\npage{Formal scope, limitations and contributions}
+\subsection{Two certificates with different conclusions}
+The full rational $\Cstar$ uses all 350 plans. A smaller Lean 4 certificate selects 48 plans and 751 weights, verifies 5,966 corrections for $35\le m\le 6\,000$ and rounds contributions down in units of $10^{-18}$. Its recorded integer sum gives
+\[
+  1/434 < 2\,304\,327\,448\,998\,145/10^{18}
+  = 0.002304327448998145 < \Cstar .
+\]
+The archived kernel checks cover the geometry, product loads, arithmetic and asymptotic implication. The conclusion of \texttt{Witness.interval434} is $1/434<\delta_4$ under \texttt{Tests434}. Neither the exact full coefficient nor its entire computation is certified by this implication.
+
+The shorter checks reach length 39. The 186 supplied representatives and their extensions through 50 were checked, but membership of every low-cost 47-word in the cover remains a hypothesis, as do the estimates for lengths 40 through 43. Alternatively, a single Boolean search would suffice. That run stopped on 26 December after 1,495 of 2,018 batches when a process exceeded its time budget. No joined proof resulted. The present argument relies on the external computations of Section~8. No human mathematical review or complete formal verification is claimed.
+
+\subsection{Provenance and AI assistance}
+Sonny~\cite{sonny} used the smooth/rough decomposition, product capacities and short bounds through 43. Our earlier work~\cite{earlier} used residue chains. An earlier project note observed that blocks can share three points. According to the project lead's reconstruction of the conversation of 20 December 2026, ChatGPT proposed the quantitative recurrence, the one-based blocks $1$--$43$ and $41$--$83$, the example $F(83)\ge18$, and a search over $79$--$138$ with a tentative target of $1/583$. This records project history without asserting priority.
+
+Daniel Helguera directed the project and supplied the provenance account. OpenAI Codex investigated the proposal, developed the subsequent arguments, searches and certificates, and prepared the verification software and manuscript. A separate AI-assisted audit used a different enumeration and coefficient calculation. The audits shared inputs and had access to the proposed argument. Exact model versions for all stages are unavailable. See \texttt{AI\_DISCLOSURE.md} for scope and limitations.
+
+\begingroup\small
+\renewcommand{\refname}{References}
+\titlespacing*{\section}{0pt}{7pt}{3pt}
+\titleformat{\section}{\color{blue}\sffamily\bfseries\large}{}{0pt}{}
+\begin{thebibliography}{4}
+\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{problem} T. Bloom (ed.). \href{https://www.erdosproblems.com/1186}{Erd\H os Problems, no.~1186}. See also \href{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1186.lean}{Formal Conjectures, Erd\H os 1186}.
+\bibitem{sonny} Sonny. \emph{Multiplicative B-Smooth Packing and an Unconditional Lower Bound $\delta_4([n])>1/933$ for Erd\H os Problem \#1186}. Version 1.0.1, 19 Dec 2026. \href{https://doi.org/10.5281/zenodo.25430834}{doi:10.5281/zenodo.25430834}.
+\bibitem{lu} L. Lu and X. Peng. \emph{Monochromatic 4-term arithmetic progressions in 2-colorings of $\mathbb Z_n$}. \href{https://arxiv.org/abs/1107.2888}{arXiv:1107.2888}, 2011.
+\bibitem{earlier} D. Helguera. \emph{Improved Lower Bounds for Monochromatic Four-Term Arithmetic Progressions via Residue Chains}. \href{https://github.com/helguera13/erdos-1186/tree/10c2607ba3170d41bcfb186d552fc955563448e2}{GitHub, revision 10c2607}, 20 Dec 2026. Earlier $1/609$ proposal.
+\end{thebibliography}
+\endgroup
+\end{document}
+

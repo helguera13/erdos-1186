@@ -1,0 +1,7 @@
+'Referee1186.overlap' depends on axioms: [propext, Quot.sound]
+'Referee1186.four_is_unsafe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee1186.clipped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee1186.hit_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee1186.base_cap' depends on axioms: [propext, Quot.sound]
+'Referee1186.fixed_offset' depends on axioms: [propext, Quot.sound]
+'Referee1186.saturated' depends on axioms: [propext, Quot.sound]
